@@ -1,0 +1,201 @@
+/* Keep the viewport available for camera drags between the two thumb areas. */
+.touchOn {
+  --stick:clamp(106px,min(21vw,31vh),158px);
+  --tap:clamp(42px,6.1vh,56px);
+  --rail:clamp(9px,2vw,25px);
+  --foot:max(10px,env(safe-area-inset-bottom));
+  --readout:max(230px,calc(100vw - 2 * (var(--stick) + var(--rail) + 12px)));
+  --rad:clamp(76px,min(14vw,22vh),136px)
+}
+#touchPad {
+  position:fixed;inset:0;pointer-events:none;z-index:10;
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#touchPad:empty {display:none}
+.touchOn #world,#touchPad * {touch-action:none}
+#touchPad button,#touchPad .stick {
+  pointer-events:auto;display:grid;place-items:center;position:relative;
+  font:700 clamp(13px,1.7vh,16px)/1.1 Barlow,sans-serif;
+  color:#fcfdff;min-width:var(--tap);min-height:var(--tap);
+  border-radius:12px;padding:0 10px;border:1px solid #bde7ee72;
+  background:#05202bd4;box-shadow:inset 0 1px 0 #efffff20,0 2px 8px #05121629;
+  text-shadow:0 1px 3px #00121a;white-space:nowrap
+}
+#touchPad button>* {pointer-events:none}
+#touchPad button svg {width:20px;height:20px}
+#touchPad .padAction {background:#bb4216e8;border-color:#ffc39d}
+#touchPad button.pressed,.touchOn:has(#world.ir) #touchPad [data-key=KeyT] {
+  background:#ffb45c;color:#101f29;text-shadow:none;border-color:#fff
+}
+#touchPad .padPause,#touchPad .padSkip {
+  position:absolute;top:var(--rail);right:var(--rail)
+}
+#touchPad .padSkip {right:calc(var(--rail) + var(--tap) + 7px)}
+#touchPad .stick {
+  position:absolute;left:var(--rail);bottom:var(--foot);width:var(--stick);height:var(--stick);
+  border-radius:50%;background:radial-gradient(#04212a52,#03151f94);outline:1px dashed #def8ff4f;outline-offset:-6px
+}
+#touchPad .stick i {position:absolute;font:12px/1 sans-serif;pointer-events:none}
+#touchPad .stick i:first-child {top:10%}
+#touchPad .stick i:nth-child(2) {right:10%}
+#touchPad .stick i:nth-child(3) {bottom:10%}
+#touchPad .stick i:nth-child(4) {left:10%}
+#touchPad .stick span {
+  background:linear-gradient(#385569,#0a2330);border:1px solid #e3fcff9e;
+  border-radius:50%;width:calc(.46 * var(--stick));aspect-ratio:1;
+  display:grid;place-items:center;pointer-events:none;box-shadow:0 3px 12px #0005
+}
+#touchPad .stick.pressed span {background:#bf4c20;border-color:#ffdfb9}
+#touchPad :is(.padRight,.padTools) {display:flex;position:absolute;gap:6px;bottom:var(--foot)}
+#touchPad .padRight {right:var(--rail);flex-direction:column;width:calc(var(--stick) + 12px)}
+#touchPad:is([data-stage=flight],[data-stage^=free]) .padRight {
+  display:grid;grid-template-columns:1fr 1fr
+}
+#touchPad .padRight button {padding-inline:3px}
+#touchPad .padRight .padAction {grid-column:1/-1}
+#touchPad .padTools {left:50%;transform:translateX(-50%)}
+#touchPad:is([data-stage=flight],[data-stage^=free]) .padTools {bottom:calc(var(--foot) + 47px)}
+.touchOn #hud {--pad:var(--rail)}
+.touchOn #quick,.touchOn #hud #radar span,.touchOn #hud .skipCue,
+.touchOn #doorHelp,.touchOn #journey .driveKeys,.touchOn .carTour .guideKeys {display:none}
+.touchOn #hud #radar {
+  bottom:auto;left:auto;top:var(--rail);right:calc(var(--rail) + var(--tap) + 10px);
+  width:var(--rad);touch-action:manipulation
+}
+.touchOn #hud #systems {right:var(--rail);top:calc(var(--rail) + var(--rad) + 8px);font:11px/1.35 var(--mono)}
+.touchOn #hud #flight {bottom:var(--foot);display:flex}
+.touchOn #hud #flight>div {margin:5px 0;padding:0 9px;height:30px;font-size:11px}
+.touchOn #hud #flight .readout {align-items:center;gap:4px}
+.touchOn #hud #flight .readout b {font-size:22px;min-width:0}
+.touchOn #hud #flight .gauge {width:100px;gap:2px}
+.touchOn #hud #flight strong {font-size:11px}
+.touchOn #hud #action,.touchOn #hud #radio,.touchOn #hud #warning:not(:empty) {
+  padding:5px 8px;font-size:14px;white-space:normal;width:max-content;max-width:var(--readout);text-align:center
+}
+.touchOn #hud #action {bottom:calc(var(--foot) + var(--tap) + 55px)}
+.touchOn #hud #radio {bottom:calc(var(--foot) + var(--tap) + 105px)}
+.touchOn #hud[data-phase=flight] #dialogue:not(:empty) {bottom:calc(var(--foot) + var(--tap) + 151px);max-width:65vw}
+.touchOn #hud .walkCue {bottom:calc(var(--foot) + var(--stick) + 10px);left:var(--rail)}
+.touchOn #hud .relayCard {top:calc(var(--rail) + var(--tap) + 8px);right:var(--rail)}
+.touchOn #hud .shotTitle {max-width:53%;left:var(--rail)}
+.touchOn #hud[data-phase=film] #dialogue {width:calc(100vw - 160px);left:12px;top:3vh;transform:none}
+.touchOn #hud #receiver {pointer-events:auto;padding-bottom:calc(var(--foot) + var(--tap))}
+.touchOn #hud .receiverBox {max-height:calc(94dvh - var(--foot) - var(--tap));overflow:auto;touch-action:pan-y}
+.touchOn #journey.driving .pace {bottom:calc(var(--foot) + 2 * var(--tap) + 12px);right:var(--rail)}
+.touchOn #journey.driving .lines {bottom:var(--foot);max-width:var(--readout);font-size:16px}
+.touchOn #journey .carTour .route {bottom:calc(var(--foot) + var(--stick) + 12px)}
+.touchOn #journey .carTour .tourGuide {
+  left:50%;transform:translateX(-50%);align-items:center;
+  max-width:var(--readout);bottom:calc(var(--foot) + var(--tap) + 9px)
+}
+.touchOn #journey .break {min-height:42px;min-width:42px}
+.touchOn [data-act=touch] {border-color:#7ce6c4;color:#a8ffe3}
+
+@media(max-width:940px),(max-height:540px){
+  .touchOn #hud .objective small {font-size:10px;letter-spacing:.09em}
+  .touchOn #hud .objective h3 {font-size:18px;margin:2px 0}
+  .touchOn #hud #instruction {font-size:12px}
+  .touchOn #hud .objective {width:38vw}
+  .touchOn #hud #compass {width:17vw}
+  .touchOn #hud #irLabel {top:calc(var(--rail) + 74px);font-size:10px;padding:4px}
+  .touchOn #hud #flight>div {padding-inline:5px;font-size:10px}
+  .touchOn #hud #flight .gauge {width:80px;font-size:9px}
+  .touchOn #hud #flight .readout b {font-size:19px}
+  .touchOn #hud #systems {font-size:10px}
+  .touchOn #hud #action,.touchOn #hud #radio,.touchOn #hud #warning:not(:empty) {font-size:12px}
+  .touchOn #hud #warning:not(:empty) {top:calc(var(--rail) + 51px);max-width:45vw}
+  .touchOn #hud #action kbd {font-size:11px;padding:1px 3px;min-width:0}
+  .touchOn #hud #pin span {font-size:11px;padding:3px}
+  .touchOn #hud #radio {bottom:calc(var(--foot) + var(--tap) + 93px)}
+  .touchOn #hud[data-phase=flight] #dialogue:not(:empty) {font-size:13px;bottom:calc(var(--foot) + var(--tap) + 129px)}
+  .touchOn #hud .shotTitle strong {font-size:21px}
+  .touchOn #hud .receiverBox {padding:12px}
+  .touchOn #hud .receiverBox h2 {font-size:20px;margin:5px 0}
+  .touchOn #hud .dial {height:52px}
+  .touchOn #journey .carTour .route,.touchOn #journey .tourTime {display:none}
+  .touchOn #journey .carTour .trip {max-width:64vw;padding:6px 9px}
+  .touchOn #journey .guideText {font-size:13px}
+  #touchPad .padTools button {padding-inline:7px}
+  body:not([data-mode=title]) #screen {padding:53px 12px 16px}
+  body:not([data-mode=title]) #tools {top:6px;right:12px;height:42px}
+  body #screen .modal {padding:16px;max-width:100%;min-width:0}
+  body #screen .modal h2 {font-size:clamp(27px,5vw,36px);padding-right:32px}
+  body #screen .modal>.tool {top:9px;right:9px;z-index:1}
+  body #screen .board .columns {gap:10px;margin-top:9px}
+  body #screen .board .call {padding:5px 8px;min-height:43px;gap:7px}
+  body #screen .board .call b {font-size:16px}
+  body #screen .board .brief {padding:14px;min-height:0}
+  body #screen .board .briefHead {margin-bottom:14px}
+  body #screen .launch {gap:7px}
+  body #screen .launch .btn {min-height:43px;padding:6px 12px;font-size:16px}
+  body[data-mode=chart] #screen {padding:6px}
+  body[data-mode=chart] #screen .chart {padding:9px;gap:11px}
+  body[data-mode=chart] #screen .chart h3 {font-size:18px;margin:7px 0}
+  body[data-mode=chart] #screen .chart p {font-size:14px;margin:7px 0}
+  body[data-mode=chart] #screen .mapKey {font-size:12px;line-height:1.5}
+}
+@media(max-width:610px) and (orientation:portrait){
+  .touchOn {--readout:92vw;--stick:clamp(106px,29vw,127px);--base:calc(var(--foot) + max(var(--stick),3 * var(--tap) + 12px) + 10px)}
+  .touchOn #hud #flight {bottom:var(--base)}
+  .touchOn #hud #action {bottom:calc(var(--base) + 46px)}
+  .touchOn #hud #radio {bottom:calc(var(--base) + 96px)}
+  .touchOn #hud[data-phase=flight] #dialogue:not(:empty) {bottom:calc(var(--base) + 135px);max-width:92vw}
+  .touchOn #hud #compass {top:calc(var(--rail) + 82px)}
+  .touchOn #hud #warning:not(:empty) {top:calc(var(--rail) + 139px);max-width:90vw}
+  .touchOn #hud .objective {width:calc(100vw - var(--rad) - 90px)}
+  .touchOn #hud .relayCard {max-width:46vw}
+  .touchOn #hud .shotTitle {max-width:43%}
+  #touchPad .padTools,#touchPad:is([data-stage=flight],[data-stage^=free]) .padTools {
+    bottom:var(--base);max-width:96vw;flex-wrap:wrap;justify-content:center;width:max-content
+  }
+  #touchPad:is([data-stage=flight],[data-stage^=free]) .padTools {
+    bottom:var(--foot);left:calc(50% - 6px);width:calc(100vw - 2 * var(--stick) - 40px)
+  }
+  #touchPad:is([data-stage=flight],[data-stage^=free]) .padTools button {
+    font-size:12px;padding-inline:4px;min-height:38px
+  }
+  #touchPad[data-stage=tune] .padTools,#touchPad[data-stage=photo] .padTools {bottom:var(--foot)}
+  .touchOn #hud .walkCue {bottom:calc(var(--base) + var(--tap) + 14px)}
+  .touchOn #journey.driving .lines {bottom:var(--base)}
+  .touchOn #journey .carTour .tourGuide {bottom:calc(var(--base) + var(--tap) + 10px)}
+  body[data-mode=chart] #screen .chart {grid-template-columns:1fr}
+  body[data-mode=chart] #chart {grid-row:1;max-width:100%;height:auto}
+}
+@media(orientation:landscape) and (max-height:650px) {
+  body[data-mode=title] #screen .hero {
+    top:52%;bottom:auto;transform:translateY(-50%);gap:10px;left:4vw
+  }
+  body[data-mode=title] #screen .hero h1 {width:min(44vw,58vh);margin:0}
+  body[data-mode=title] #screen .hero .launch {
+    display:grid;grid-template-columns:1fr 1fr;width:min(78vw,440px);gap:6px
+  }
+  body[data-mode=title] #screen .launch .btn {font-size:14px;min-height:40px;gap:7px;padding:5px}
+  body[data-mode=title] #screen .launch .btn:first-child:nth-last-child(odd) {grid-column:1/-1}
+  body[data-mode=title] #screen .brand,body[data-mode=title] #tools {top:4px;height:38px}
+  body[data-mode=title] #screen footer {bottom:6px}
+  body[data-mode=chart] #screen .chart {grid-template-columns:minmax(180px,1fr) min(50vw,88dvh);max-width:min(760px,98vw)}
+  body[data-mode=chart] #screen #chart {grid-column:2;grid-row:1;width:100%;height:auto;max-width:100%}
+}
+@media(orientation:portrait) and (max-width:940px) {
+  body[data-mode=title] #screen .hero {
+    left:7vw;top:auto;bottom:10%;gap:3vh;transform:none;max-width:86vw
+  }
+  body[data-mode=title] #screen .hero h1 {width:min(86vw,45vh)}
+  body[data-mode=title] #screen .launch {width:min(86vw,350px)}
+}
+
+@media(max-width:359px) and (orientation:portrait) {
+  .touchOn {--stick:96px;--rail:6px}
+  #touchPad:is([data-stage=flight],[data-stage^=free]) .padTools button {font-size:11px;padding-inline:2px;min-width:34px}
+  #touchPad .padRight button {font-size:12px}
+}
+@media(max-width:610px) and (orientation:landscape) {
+  .touchOn {--stick:106px;--rail:8px}
+  .touchOn #hud #flight>div {padding-inline:3px}
+}
+@media(orientation:portrait) and (max-width:610px) {
+  body[data-mode=title] #screen .hero {bottom:max(12%,84px)}
+  body[data-mode=title] #screen .launch .btn {height:clamp(44px,6.4vh,60px)}
+}
+

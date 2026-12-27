@@ -1,0 +1,8 @@
+[1:a]atrim=start=102.2:duration=20,asetpts=PTS-STARTPTS,afade=in:d=0.6,afade=out:st=18.5:d=1.5,volume='0.54-0.4*(clip((t-11.23)/0.48,0,1)-clip((t-15.16)/0.7,0,1))':eval=frame[music];
+[2:a]atrim=duration=20,asetpts=PTS-STARTPTS,afade=in:d=0.25,afade=out:st=19:d=1,volume='.032+.31*(1-clip((t-5.4)/.77,0,1)+clip((t-8.10)/.48,0,1)-clip((t-11.12)/.56,0,1)+clip((t-15.73)/.85,0,1))':eval=frame[air];
+[3:a]atrim=duration=20,asetpts=PTS-STARTPTS,afade=in:d=1,afade=out:st=18:d=2,volume='if(between(t,13.8,16.7),.34,.095)':eval=frame[water];
+[4:a]asplit=2[t1][t2];
+[t1]atrim=start=10.13796:duration=1.824,asetpts=PTS-STARTPTS,adelay=11740:all=1,volume=1.1[mira];
+[t2]atrim=start=26.53092:duration=1.321,asetpts=PTS-STARTPTS,adelay=14010:all=1,volume=.96[warning];
+[5:a]atrim=duration=3.65,asetpts=PTS-STARTPTS,afade=out:st=2.6:d=1,adelay=15170:all=1,volume=.74[boom];
+[music][air][water][mira][warning][boom]amix=inputs=6:normalize=0:duration=first,alimiter=limit=.88:level=0:latency=1,aresample=48000[a]

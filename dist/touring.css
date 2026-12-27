@@ -1,0 +1,75 @@
+/* Compact route strip, based on the metre-by-metre shape of the road. */
+#journey[data-scene=roam] :is(.miles,.driveKeys){display:none}
+#journey[data-scene=roam] .shade{z-index:5;pointer-events:none}
+#journey[data-scene=roam] .break{z-index:7}
+#journey.inCamera .pace{display:none}
+.carTour{
+  position:absolute;inset:0;pointer-events:none;--cream:#fff8e9;--mint:#9debd2;
+  --tourShadow:linear-gradient(105deg,#06141ce0,#081a24b5);color:var(--cream)
+}
+.carTour>div{position:absolute}
+.carTour .trip{
+  left:var(--pad);top:4vh;min-width:285px;padding:12px 16px 14px;
+  background:linear-gradient(100deg,#06141ed6,#0618228a 80%,#06182200);
+  border-left:3px solid var(--amber)
+}
+#journey .carTour .trip small{display:block;font:500 12px/1.1 var(--mono);letter-spacing:.125em;color:#ffbe82}
+.carTour .trip .place{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:3px}
+.carTour .trip b{font:800 clamp(26px,2.1vw,38px)/1.18 var(--head);letter-spacing:.012em;text-transform:uppercase}
+.carTour .trip p{color:#e2ebee;font-size:15px;line-height:1.3;margin:4px 0 0}
+.carTour .trip .place span{font:500 14px var(--mono);color:#fce4b6}
+.carTour .tourTime{
+  right:calc(var(--pad) + 60px);top:calc(3vh + 12px);text-transform:uppercase;
+  font:500 13px var(--mono);letter-spacing:.12em
+}
+.carTour .tourGuide{
+  bottom:3.3vh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:7px;text-align:center;width:max-content;max-width:53vw
+}
+.carTour .guideText:empty{display:none}
+.carTour .guideText,.carTour .guideKeys{background:#071925c9;box-shadow:0 4px 28px #051a2330;font-size:15px;line-height:1.5;letter-spacing:.01em;padding:7px 14px;border-radius:5px}
+.carTour .guideText{color:#e8eceb}
+.carTour.done .guideText{color:var(--mint);font-weight:700}
+.carTour.unlocked .guideText{padding:9px 20px;text-transform:uppercase;font:800 27px var(--head);letter-spacing:.03em}
+.carTour .tourGuide kbd{margin:0 3px 0 0;min-width:20px}
+.carTour .route{left:var(--pad);bottom:3.6vh;background:var(--tourShadow);width:clamp(180px,21vw,364px);border-radius:5px;padding:5px 11px 10px}
+.carTour .route svg{display:block;width:100%;height:auto;overflow:visible}
+.carTour .route svg>path{fill:none;stroke:#b9cace;stroke-width:2.3}
+.carTour .route circle{fill:#fdf0d7;stroke:#0c232a;stroke-width:1.2}
+.carTour .driver path{stroke:#061922;stroke-width:1.7;fill:#f8fdf8}
+.carTour .destination rect{fill:#ef712f;stroke:#ffe4b5;stroke-width:1.65}
+.carTour .route div{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.carTour .route b{font-weight:500;color:var(--mint)}
+.carTour .carPhoto,.carTour.framed .route,.carTour.framed .tourTime{display:none}
+.carTour.framed .carPhoto{display:block;inset:max(18%,120px) 15% max(18%,86px)}
+.carTour .carPhoto i{position:absolute;width:24px;height:24px;background:none;margin:0;border:solid #ffffffbb}
+.carTour .carPhoto i:first-child{border-width:2px 0 0 2px}
+.carTour .carPhoto i:nth-child(2){right:0;border-width:2px 2px 0 0}
+.carTour .carPhoto i:nth-child(3){bottom:0;border-width:0 0 2px 2px}
+.carTour .carPhoto i:last-child{bottom:0;right:0;border-width:0 2px 2px 0}
+.carTour .lensFlash{inset:0;background:#ffe9cb;opacity:0;pointer-events:none}
+@media(max-width:1100px){
+ .carTour .tourGuide{left:54%;max-width:50vw}
+ .carTour .guideText,.carTour .guideKeys{font-size:14px;padding:6px 10px}
+}
+@media(max-width:860px){
+ .carTour .route,.carTour .tourTime{display:none}
+ .carTour .tourGuide{left:var(--pad);max-width:67%;transform:none;align-items:flex-start}
+ .carTour .guideText,.carTour .guideKeys{font-size:13px}
+}
+@media(max-width:500px){
+ .carTour .trip{min-width:0;max-width:calc(100vw - 98px);padding:8px 10px}
+ .carTour .trip .place{flex-wrap:wrap;gap:3px}
+ .carTour .trip p{font-size:12px}
+ .carTour .trip b{font-size:20px}
+ #journey[data-scene=roam] .pace b{font-size:29px}
+ #journey[data-scene=roam] .pace{font-size:12px}
+}
+
+.carTour .aiming:before,.carTour .aiming:after{content:'';position:absolute;top:calc(50% - (max(18vh,120px) - max(18vh,86px)) / 2);left:50%;transform:translate(-50%,-50%);box-shadow:0 0 5px #00121a55}
+.carTour .aiming:before{width:26%;height:8%;border:2px solid white;border-radius:5px}
+.carTour .aiming:after{left:var(--marker);width:12px;height:12px;background:#ff913e;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #fff}
+.carTour .aiming.aligned:before{border-color:#83ffbf}
+.carTour .aiming.aligned:after{background:#83ffbf}
+
+.carTour.receiving .route,#journey:has(.receiving) .pace{display:none}

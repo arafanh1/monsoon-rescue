@@ -1,0 +1,14 @@
+[0:v]scale=1920:1080:flags=lanczos,setsar=1,eq=contrast=1.048:saturation=1.08:brightness=-0.008,colorbalance=rs=-.021:bs=.027:rh=.031:bh=-.027,format=yuv420p,fade=in:d=0.35,drawbox=x=0:y=0:w=iw:h=48:color=black@1:t=fill,drawbox=x=0:y=ih-48:w=iw:h=48:color=black@1:t=fill[graded];
+[graded]split=2[base][dim];
+[dim]crop=1180:1080:0:0,format=yuva420p,drawbox=w=iw:h=ih:color=0x021521@0.72:t=fill,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*max(0,1-pow(X/W,2.6))',fade=in:st=16.0:d=0.65:alpha=1[wash];
+[base][wash]overlay=x=0:y=0:enable='gte(t,16)'[under];
+[1:v]scale=914:406:flags=lanczos,format=rgba,fade=in:st=0:d=0.43:alpha=1,setpts=PTS+16.18/TB[mark];
+[under][mark]overlay=x=84:y=326:eof_action=repeat:enable='gte(t,16.18)',drawtext=fontfile='art-source/cinema/display.ttf':text='H I M A L A Y A N    A I R    R E S C U E':fontsize=25:fontcolor=white@.94:x=157:y=287:alpha='clip((t-16.60)*2.6,0,1)',drawtext=fontfile='art-source/cinema/display.ttf':text='K O R A    V A L L E Y      /      N E P A L':fontsize=22:fontcolor=0xF4C399:x=120:y=760:alpha='clip((t-17.12)*2.8,0,1)',fade=out:st=19.45:d=0.55,format=yuv420p[v];
+[2:a]atrim=start=102.2:duration=20,asetpts=PTS-STARTPTS,afade=in:d=0.6,afade=out:st=18.5:d=1.5,volume='if(between(t,11.4,15.62),0.16,0.53)':eval=frame[music];
+[3:a]atrim=duration=20,asetpts=PTS-STARTPTS,afade=in:d=0.25,afade=out:st=19:d=1,volume='if(lt(t,5.8)+between(t,8.4,11.55)+gt(t,16),.34,.027)':eval=frame[air];
+[4:a]atrim=duration=20,asetpts=PTS-STARTPTS,afade=in:d=1,afade=out:st=18:d=2,volume='if(between(t,13.8,16.7),.34,.095)':eval=frame[water];
+[5:a]asplit=2[t1][t2];
+[t1]atrim=start=10.13796:duration=1.824,asetpts=PTS-STARTPTS,adelay=11740:all=1,volume=1.1[mira];
+[t2]atrim=start=26.53092:duration=1.321,asetpts=PTS-STARTPTS,adelay=14010:all=1,volume=.96[warning];
+[6:a]atrim=duration=3.65,asetpts=PTS-STARTPTS,afade=out:st=2.6:d=1,adelay=15170:all=1,volume=.59[boom];
+[music][air][water][mira][warning][boom]amix=inputs=6:normalize=0:duration=first,alimiter=limit=.88:level=0:latency=1,aresample=48000[a]

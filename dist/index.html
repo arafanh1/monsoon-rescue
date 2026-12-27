@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1c23" />
+    <title>Monsoon Rescue • Himalayan Air Rescue</title>
+    <link rel="icon" href="assets/badge.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="touring.css" />
+    <link rel="stylesheet" href="touch.css" />
+    <link rel="preload" href="assets/title.webp" as="image" />
+  </head>
+  <body>
+    <video id="showreel" aria-hidden="true" muted loop autoplay playsinline disablepictureinpicture poster="assets/dawn.webp" src="assets/trailer.mp4"></video>
+    <canvas id="world" aria-label="Rescue helicopter flight"></canvas>
+    <div id="hud" hidden>
+      <div class="objective glass">
+        <small id="phase"></small>
+        <h3 id="dest"></h3>
+        <span id="instruction"></span>
+      </div>
+      <div id="compass">
+        <div class="tape" aria-hidden="true"><div id="scale"></div></div>
+        <div id="bug" aria-hidden="true"></div>
+        <div class="heading"><span id="sector"></span> <span id="degrees"></span></div>
+      </div>
+      <div id="warning" role="alert"></div>
+      <div id="systems" class="glass"></div>
+      <button id="radar" data-act="map" aria-label="Open valley map">
+        <canvas id="mini" width="440" height="440"></canvas><span><kbd>M</kbd> Map</span>
+      </button>
+      <div id="pin"><span id="pinText"></span></div>
+      <div id="thermal" hidden><span id="irLabel"></span><span id="heat"></span></div>
+      <div id="radio"></div>
+      <div id="action">
+        <div id="prompt"></div>
+        <div class="meter" id="winch" hidden><div id="winchProgress"></div></div>
+      </div>
+      <div id="flight">
+        <div class="readout"><b id="speed"></b> km/h</div>
+        <div class="readout"><b id="altitude"></b> m AGL</div>
+        <div class="gauge" id="fuel">
+          <span>Fuel</span><strong id="fuelValue"></strong><span class="bar"></span>
+        </div>
+        <div class="gauge" id="damage">
+          <span>Damage</span><strong id="damageValue"></strong><span class="bar"></span>
+        </div>
+      </div>
+      <div id="quick"></div>
+
+
+      <div id="dialogue" role="status"></div>
+      <section id="sequence">
+  <div id="field" hidden>
+    <div class="relayCard"><span>Stormwatch <b id="trailCount"></b></span><strong id="trailName"></strong><p id="trailHelp"></p></div>
+    <div class="groundPin" id="relayPin"></div><div class="groundPin" id="airPin"></div>
+  </div>
+  <div id="receiver" hidden>
+   <div class="receiverBox">
+    <div class="receiverHead"><span id="stationNo"></span><b id="statusLed"></b></div>
+    <h2 id="stationTitle"></h2>
+    <div class="frequency"><strong id="hz"></strong><span>VHF &nbsp; / &nbsp; WX</span></div>
+    <div class="dial"><canvas width="800" height="120" id="signalView"></canvas><div id="band"></div><div id="needle"></div></div>
+    <div class="lockTrack"><i id="connection"></i></div>
+    <div class="tuneHelp"><p>Move the white line into the amber band. Keep it there for one second.</p>
+    <kbd>A</kbd> <kbd>D</kbd> Tune &nbsp; &nbsp; <kbd>Q</kbd> Close</div>
+    <div class="relayNote"><p id="stationLog"></p><div id="prize"></div><kbd>Q</kbd> Back to the valley</div>
+   </div>
+  </div>
+        <div class="shotTitle"><small id="sequencePlace"></small><strong id="sequenceTitle"></strong></div>
+        <div class="walkCue"><span id="doorRange"></span><div id="doorHelp"></div></div>
+        <div class="skipCue"><kbd>Enter</kbd> <span id="skipLabel">Board now</span> &nbsp; <kbd>Esc</kbd> Pause</div>
+      </section>
+    </div>
+    <div id="screen"></div>
+    <div id="tools"></div><div id="photoNotice" hidden></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

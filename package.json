@@ -1,0 +1,23 @@
+{
+  "name": "monsoon-rescue",
+  "version": "1.0.0",
+  "description": "A Himalayan helicopter rescue and driving game built with Three.js.",
+  "private": true,
+  "type": "module",
+  "author": "arafanh1",
+  "homepage": "https://monsoon-rescue-two-skips.amityonline-9548.chatgpt.site/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arafanh1/monsoon-rescue.git"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tests/routes.mjs && node tests/objectives.mjs && node tests/recovery.mjs && node tests/dialogue.mjs && node tests/car-activities.mjs",
+    "test:browser": "node tests/public.mjs && node tests/browser.mjs && node tests/touch.mjs",
+    "build:offline": "node tests/offline.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

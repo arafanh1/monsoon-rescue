@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.mp3 binary
+*.mp4 binary
+*.woff2 binary
+*.bin binary
+*.webp binary
+*.jpg binary
+*.svg text
+dist/src/three*.js linguist-vendored
+dist/src/*.js linguist-generated=false
+dist/*.html linguist-generated=false
+dist/*.css linguist-generated=false
